@@ -1,0 +1,1850 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Superfluid Stiffness and Poisson–Dirichlet Exchange Cycles in Continuum Bose Gases",
+    "description": "We formalize 121 theorems for interacting canonical N-particle continuum Bose gases on two- and three-dimensional periodic tori Q = [0, L)^D with kinetic energy -Delta per particle (thermal de Broglie wavelength sqrt(4 pi / T)). All definitions begin directly from convergent, positive, Bose-symmetrized periodic Dyson heat-kernel expansions on Q^N that retain both the physical endpoint permutation pi in S_N and integer winding lifts u_i in Z^D (total winding W = sum_i u_i). The directional superfluid fraction f_s(z) is defined as the finite-volume curvature (L^2 / (2N)) d^2/dtheta^2 (-T log Re Z_N(theta z))|_{theta=0}, which equals (L^2 T / (2N)) E_N[(z . W)^2] for every finite box and direction z.\n\n1. Three-dimensional superfluid stiffness up to any fixed fraction of the ideal critical temperature. Fix a bounded, measurable, even, nonnegative, finite-range pair potential v on R^3 with positive integral I = int v > 0 (summing over all periodic images; no radial symmetry, positivity near the origin, or Fourier sign condition is assumed). Let x_c = sum_{k>=1} (4 pi k)^(-3/2) and T_id(rho) = (rho / x_c)^(2/3). For every fixed 0 < epsilon < 1 with Delta = 1 - (1 - epsilon)^(3/2), there exist rho_0, c > 0 depending only on (v, epsilon) such that for all 0 < rho <= rho_0, all 0 < T <= (1 - epsilon) T_id(rho), all sufficiently large L >= L_0(v, epsilon, rho, T), all N with |N / (rho L^3) - 1| <= Delta / 8, and every z in R^3, the directional winding response satisfies c rho ||z||^2 <= E_N[(z . W)^2] / (beta L) = 2 (N / L^3) f_s(z) <= 2 (N / L^3) ||z||^2, together with f_s(z) >= c ||z||^2 and quadratic twist rigidity F_N(theta z) - F_N(0) >= 2 c rho L ||z||^2 theta^2 throughout the fundamental cube |theta z_i| <= pi. The proof establishes exponential bounds on close-pair packing losses and on shortages of well-separated initial points on long physical cycles in prescribed ball unions, using a matched open-path removal and closed-cycle insertion comparison on finite time grids. Taking the thermodynamic lower limit Y_-(rho, T) of the minimal unit-direction response and upper limit Y_+(rho, T) of the maximal unit-direction response along L -> infinity, N / L^3 -> rho, and setting T_-(rho) = inf{T > 0 : Y_-(rho, T) = 0} and T_+(rho) = sup{T > 0 : Y_+(rho, T) > 0}, both boundaries satisfy (1 - epsilon) T_id(rho) <= T_-(rho) <= T_+(rho) <= (1 + epsilon) T_id(rho) for small rho and converge in ratio to T_id(rho) as rho -> 0+, without assuming temperature monotonicity or fixed-density equality.\n\n2. Simultaneous 3D superfluidity, BEC, and Poisson-Dirichlet exchange-cycle laws. For the same fixed repulsion v (I > 0), there exist constants theta, d_0, a, b_0, eta > 0 depending only on v such that for all 0 < d <= d_0 and 0 < T with T^(3/2) <= theta d, in large boxes with d L^3 / 2 <= N <= 2 d L^3 we obtain simultaneous uniform positive lower bounds for directional stiffness f_s(z) >= (a/2) ||z||^2, quadratic twist rigidity, condensate fraction n_0 / N >= b_0 (with the constant orbital proved maximal among all L^2-normalized measurable orbitals), same-cycle pair probability P_2 >= eta^2 / 2, and macroscopic tagged and longest cycle probabilities >= eta. In the colder dilute regime 0 < T <= A d (for any fixed A > 0), a single scaled box threshold L sqrt(I d) >= K additionally yields pointwise off-diagonal long-range order c d <= gamma(x, y) <= N / L^3, free-energy and chemical-potential scaling of order d, central Gaussian winding point bounds, and macroscopic cycles in central, rare, and boosted winding sectors. In the joint dilute limit d -> 0+, L sqrt(I d) -> infinity uniformly over 0 < T <= A d: (i) the distinct-pair same-cycle probability converges to P_2 -> 1/2; (ii) the normalized tagged cycle length converges uniformly in threshold to Uniform[0, 1]; (iii) the cycle partition of k independent uniform labels drawn with replacement converges in total variation to the Ewens(1) uniform-permutation partition; (iv) the full decreasing sequence of normalized cycle lengths converges in ell^1 bounded-Lipschitz metric to Poisson-Dirichlet PD(1) (constructed via GEM(1) stick-breaking with almost sure unit total mass); (v) the ranked cycle lengths are asymptotically independent of total winding W and retain the exact PD(1) limit under directional stiffness reweighting by (z . W)^2; and (vi) for fixed (d, T) and large L, the P_2 -> 1/2 and PD(1) limits hold conditionally at every central winding point max_i |w_i| <= H sqrt(d L / T), including w = 0. Across all positive temperatures and all repulsive potentials (including the ideal gas I = 0), with actual density d_hat = N / L^3 and ideal excess fraction r = (1 - x_c T^(3/2) / d_hat)_+, small d_hat I^3 and large N yield uniform upper bounds P_2 <= r^2 / 2 + o(1), E[(l_tag / N)^k] <= r^(k+1) / (k+1) + o(1), and n_0 / N <= r + o(1) (via an exponential source bound against ideal partition functions). Above (1 + epsilon) T_id(d) with small d I^3, exponential normal-phase decay of stiffness, correlations, and cycle tails holds uniformly; at fixed thermal density x = N / (sqrt(T) L)^3, we determine the limiting fugacity Z_{N-1}/Z_N -> z, finite-length cycle fractions, and exponential concentration. We also establish simultaneous order, rigidity, and two-phase separation for high-density dilated interactions g w / rho, including an explicit non-radial clipped-ball potential.\n\n3. Two-dimensional high-density unit-disk BKT phase and absence of condensation. On the square torus with v_rho(r) = rho^(-1) 1_{r <= 1} held fixed during L -> infinity, for any temperature ceiling Theta > 0 and sufficiently high density rho >= rho_0(Theta), a common box threshold L_0(Theta) yields uniformly for 0 < T <= Theta and rho L^2 / 2 <= N <= 2 rho L^2: positive isotropic superfluid fraction f_s >= a, two-sided power-law bounds d_1 rho (1 + R)^(-W/rho) <= gamma(x, y) <= C rho (1 + R)^(-nu T/rho), quadratic twist rigidity on [-pi, pi]^2, Gaussian winding-sector bounds, diverging correlation length, and winding cycles of length Omega(L) with probability at least 1 - C T / rho. For rho >= exp(32) and T >= 4 pi rho / (log rho - log log rho + log 4), stiffness and correlations decay exponentially with bounded spatial moments, bounded correlation length, and finite exponential cycle-length moments, yielding ordered phase endpoints Theta <= T_-(rho) <= T_+(rho) <= 4 pi rho / (log rho - log log rho + log 4). At every fixed rho >= 1 and T > 0, every L^2-normalized measurable orbital (even box-dependent) has subextensive occupation at most D L^(2 - alpha) (alpha > 0), with the constant orbital attaining the maximum. All 121 theorems depend solely on Lean's three standard axioms (propext, Classical.choice, Quot.sound) and were verified on Linux x86-64 by both con-ron (--jobs=2 --verified, 99,044 declarations) and Lean 4.36.0's default kernel.",
+    "authors": [
+      {
+        "name": "Kou Misaki",
+        "github": "takkyu2",
+        "orcid": "0009-0002-7439-7066"
+      }
+    ],
+    "responsible_maintainers": [
+      {
+        "name": "Kou Misaki",
+        "github": "takkyu2",
+        "orcid": "0009-0002-7439-7066"
+      }
+    ],
+    "license": "Apache-2.0"
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "sources": [
+    {
+      "title": "Berezinskii–Kosterlitz–Thouless Superfluid Transition Proven for Dilute 2D Continuum Bose Gases",
+      "authors": [
+        {
+          "name": "Dave Goel",
+          "github": "david44hello"
+        }
+      ],
+      "type": "formalization",
+      "relationship": "adapts",
+      "id": "https://github.com/david44hello/paper_2d-bose-gas-bkt-superfluid-transition/tree/91290af982541184d09be8e12230f3aeb1fb5b36/lean",
+      "location": "BoseGas2D (Planar and foundational Gas heat-kernel/expansion modules)",
+      "note": "Apache-2.0 Lean sources checked in full, ported to Lean 4.36.0, and adapted for the high-density 2D unit-disk model, canonical estimates, and planar current arguments. No dilute 2D theorem is assumed."
+    },
+    {
+      "title": "Bose gas superfluid transition temperature",
+      "authors": [
+        {
+          "name": "Dave Goel",
+          "github": "david44hello"
+        }
+      ],
+      "type": "formalization",
+      "relationship": "adapts",
+      "id": "https://github.com/david44hello/paper_bose-gas-superfluid-transition-temperature/tree/b60c30fea75463ab0697bb4015136ac25c4b0455/lean",
+      "location": "BoseSuperfluid/Model3D, TrotterHeat3.lean, and GasLimitSums3.lean",
+      "note": "Apache-2.0 Lean sources checked in full and adapted for three-dimensional periodic heat-kernel and summation lemmas. All 3D superfluidity, BEC, near-ideal stiffness, response-boundary, and Poisson-Dirichlet cycle proofs are developed here."
+    },
+    {
+      "title": "Atomic Theory of the λ Transition in Helium",
+      "authors": [
+        {
+          "name": "Richard P. Feynman"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRev.91.1291",
+      "location": "Physical Review 91, 1291–1301 (1953)",
+      "note": "Foundational path-integral and exchange-cycle formulation of the canonical Bose gas. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Bose–Einstein Condensation and Liquid Helium",
+      "authors": [
+        {
+          "name": "Oliver Penrose"
+        },
+        {
+          "name": "Lars Onsager"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRev.104.576",
+      "location": "Physical Review 104, 576–584 (1956)",
+      "note": "Criterion for Bose-Einstein condensation via the largest eigenvalue of the one-body density matrix. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Existence of Long-Range Order in One and Two Dimensions",
+      "authors": [
+        {
+          "name": "Pierre C. Hohenberg"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRev.158.383",
+      "location": "Physical Review 158, 383–386 (1967)",
+      "note": "Absence of positive-temperature Bose-Einstein condensation in two-dimensional systems. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Path-integral computation of superfluid densities",
+      "authors": [
+        {
+          "name": "E. L. Pollock"
+        },
+        {
+          "name": "D. M. Ceperley"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.36.8343",
+      "location": "Physical Review B 36, 8343–8352 (1987)",
+      "note": "Winding-number fluctuation formula for the superfluid fraction in periodic path integrals. No theorem from this paper is assumed."
+    },
+    {
+      "title": "The Mathematics of the Bose Gas and its Condensation",
+      "authors": [
+        {
+          "name": "Elliott H. Lieb"
+        },
+        {
+          "name": "Robert Seiringer"
+        },
+        {
+          "name": "Jan Philip Solovej"
+        },
+        {
+          "name": "Jakob Yngvason"
+        }
+      ],
+      "type": "book",
+      "relationship": "background",
+      "id": "https://doi.org/10.1007/b137508",
+      "location": "Oberwolfach Seminars 34, Birkhäuser (2005)",
+      "note": "Monograph on rigorous analysis of dilute Bose gases and Bose-Einstein condensation. No theorem from this book is assumed."
+    },
+    {
+      "title": "Rigorous upper bound on the critical temperature of dilute Bose gases",
+      "authors": [
+        {
+          "name": "Robert Seiringer"
+        },
+        {
+          "name": "Daniel Ueltschi"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.80.014502",
+      "location": "Physical Review B 80, 014502 (2009)",
+      "note": "Rigorous upper bound on the critical temperature of dilute Bose gases. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Spatial Random Permutations and Infinite Cycles",
+      "authors": [
+        {
+          "name": "Volker Betz"
+        },
+        {
+          "name": "Daniel Ueltschi"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1007/s00220-008-0584-4",
+      "location": "Communications in Mathematical Physics 285, 469–501 (2009)",
+      "note": "Spatial random permutations and cycle statistics. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Spatial random permutations and Poisson–Dirichlet law of cycle lengths",
+      "authors": [
+        {
+          "name": "Volker Betz"
+        },
+        {
+          "name": "Daniel Ueltschi"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1214/EJP.v16-901",
+      "location": "Electronic Journal of Probability 16, 1173–1192 (2011)",
+      "note": "Poisson-Dirichlet cycle-length distribution in spatial random permutations. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Bose–Einstein Condensation in a Dilute, Trapped Gas at Positive Temperature",
+      "authors": [
+        {
+          "name": "Andreas Deuchert"
+        },
+        {
+          "name": "Robert Seiringer"
+        },
+        {
+          "name": "Jakob Yngvason"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1007/s00220-018-3239-0",
+      "location": "Communications in Mathematical Physics 368, 723–776 (2019)",
+      "note": "Positive-temperature BEC in trapped dilute Bose gases. No theorem from this paper is assumed."
+    },
+    {
+      "title": "The energy of dilute Bose gases",
+      "authors": [
+        {
+          "name": "Søren Fournais"
+        },
+        {
+          "name": "Jan Philip Solovej"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.4007/annals.2020.192.3.5",
+      "location": "Annals of Mathematics 192, 893–976 (2020)",
+      "note": "Ground-state energy asymptotics of dilute three-dimensional Bose gases. No theorem from this paper is assumed."
+    },
+    {
+      "title": "The energy of dilute Bose gases II: The general case",
+      "authors": [
+        {
+          "name": "Søren Fournais"
+        },
+        {
+          "name": "Jan Philip Solovej"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1007/s00222-022-01175-0",
+      "location": "Inventiones Mathematicae 232, 863–994 (2023)",
+      "note": "General-potential Lee-Huang-Yang ground-state energy formula for dilute Bose gases. No theorem from this paper is assumed."
+    }
+  ],
+  "classification": {
+    "arxiv": [
+      "math-ph",
+      "cond-mat.stat-mech",
+      "cond-mat.quant-gas"
+    ],
+    "msc2020": [
+      "82B10",
+      "82B26",
+      "60C05"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "framework": "OpenAI Codex"
+      }
+    ]
+  },
+  "status": {
+    "scope": "Solution.lean and its 2,895 transitively imported proof modules (2,896 modules total). Challenge.lean holds the 121 independent problem statements with standard `by sorry` slots; zero placeholders appear in any definition or in Solution.lean and its dependencies.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_gibbs",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_bkt",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_isotropy",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_diamagnetic",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_rigidity",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_winding_gaussian",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_winding_points",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_winding_window",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_boxes",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_winding_boost",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_short_winding",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_winding_cycles",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_power_law",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_constant_orbital",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_maximal",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_exponential_floor",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_winding_floor",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_cycle_exponential",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_heat_floor",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_normal_length",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_low_moments",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_normal_moments",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_all_temperatures",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_no_condensation",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_normal",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_log_normal",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_corrected_normal",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_normal_diagnostics",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_upper_scale",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_every_length",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_long_cycles",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "BoseGas2D.Gas.unit_disk_normal_cycles",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_directional",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_rigidity",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_diagonal",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_maximal",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_simultaneous",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.caps_nonradial",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.caps_simultaneous",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_short_range",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_arbitrary",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_winding_gaussian",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_winding_cycles",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_sector_events",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_pinned_cycles",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_partition_increment",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_chemical",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_cost",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_energy",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_order",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_simultaneous",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_exchange",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_boxes",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_uniform",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_winding",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_events",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_pinned",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_points",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_log",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_rare",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_linear",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_cycles_rare",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_cycles_linear",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_gaussian",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_accessible_cycles",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_winding_boost",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_cycle_speed",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_winding_mass",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_boosted_cycles",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_normal",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_dilute",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_uniform_normal",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_two_phases",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_pair_identity",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_normal_cycles",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_activity",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_cycle_tail",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_cycle_concentration",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_pair_upper",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_pair_upper",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_cycle_convex",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_cycle_moments",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_cycle_excess",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_uniform_pressure",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_cycle_envelope",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_moment_envelope",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_excess_envelope",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_pair_envelope",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_pair_limit",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_tag_limit",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_ewens",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_poisson_dirichlet",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_joint_ranks",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_response_cycles",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_pinned_pair_limit",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_fixed_pinned_ranks",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_thermal_chemical",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_local_short_cycles",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_short_cycles",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_occupation_source",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_occupation_envelope",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_chain_loss",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_excess_chemical",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_density_return",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_uniform_chemical",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_local_density",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_local_lower",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_local_packing",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_local_long_packing",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_local_segments",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_confined_segments",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_thermal_cycles",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_uniform_thermal_cycles",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_thermal_stiffness",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_thermal_condensation",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_uniform_thermal_stiffness",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_critical_packing",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_near_ideal_long_packing",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_near_ideal_stiffness",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_helicity_envelopes",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Bulk.bulk_dilute_boundaries",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      }
+    ]
+  },
+  "fidelity": {
+    "divergences": "Model representation: Both 2D and 3D canonical partition functions, one-body density matrices, winding probabilities, and permutation laws are defined directly from the periodic, Bose-symmetrized Dyson heat-kernel series with kinetic energy -Delta per particle (hbar^2 / (2m) = 1), taking the infimum over integer potential cutoffs (which agrees with the bounded potential once the cutoff exceeds its maximum). Identification with the heat trace of a separately constructed unbounded self-adjoint operator on L^2(Q^N) is outside the scope of these formal statements. Edge-case totalizations: Several finite-box identities (unit_disk_isotropy, unit_disk_diamagnetic, bulk_directional) quantify over all n : Nat including n = 0 (where Z_0 = 1 and L^2 / (2 * 0) = 0 in Lean's real division); bulk_pair_identity holds for all n : Nat including n = 0 (N = 1, where both sides vanish via 0 / 0 = 0). Several ceiling-parameterized theorems take Theta : Real without 0 < Theta, making the 0 < T <= Theta clause vacuous when Theta <= 0 (whereas unit_disk_bkt assumes 0 < Theta so Theta <= lowerEndpoint). Interaction hypotheses: All 3D low-temperature ordered-phase, chemical-potential, local-density, and near-ideal stiffness theorems require IsRepulsive v (bounded, measurable, even, nonnegative, finite-range) and 0 < strength v (I = int v > 0), with periodic-image summation; no radial symmetry or positivity at the origin is assumed. In contrast, the 3D normal-phase, thermal-activity, pressure-comparison, chemical-potential upper bound (bulk_thermal_chemical), and all-temperature upper-envelope theorems (bulk_cycle_envelope, bulk_moment_envelope, bulk_excess_envelope, bulk_pair_envelope, bulk_occupation_source, bulk_occupation_envelope) require only IsRepulsive v and thus include the ideal Bose gas (I = 0). High-density vs. fixed-potential families: In the 2D unit-disk theorems (v_rho(r) = rho^(-1) 1_{r <= 1}) and the 3D dilated theorems (g w / rho), the target density parameter rho fixes the potential height and stays constant while L -> infinity and particle density varies in the specified window. In all 3D fixed-potential theorems, v is independent of density and box size. Scope boundaries: In 2D, equality of lowerEndpoint and upperEndpoint, the universal Nelson-Kosterlitz stiffness jump, temperature monotonicity, and explicit numerical values of rho_0 are left open. In 3D, simultaneous uniform lower bounds for stiffness, BEC (n_0 / N >= b_0), and macroscopic cycles are proved up to a fixed potential-dependent fraction T^(3/2) <= theta d of the ideal temperature scale; the uniform pointwise ODLRO bound gamma(x, y) >= c d, Ewens k-sample limit, and full PD(1) rank limits (unconditional, joint with W, stiffness-weighted, and pointwise-pinned at central w including 0) are proved in the cold dilute regime 0 < T <= A d; the near-ideal lower bound up to (1 - epsilon) T_id(rho) is proved for directional superfluid stiffness and quadratic twist rigidity (with c depending on v and epsilon, and L_0 chosen after rho, T), without extending BEC or PD(1) to (1 - epsilon) T_id(rho), without proving lowerBoundary = upperBoundary at fixed rho, and without determining the leading interaction shift Delta T_c / T_id. In the all-temperature upper bounds, r = (1 - x_c T^(3/2) / d_hat)_+ uses the actual density d_hat = N / L^3; matching lower bounds at arbitrary positive temperatures remain open."
+  },
+  "review": {
+    "status": "self-assessed",
+    "notes": "Independent Challenge.lean and Solution.lean verified on Linux x86-64 via Lean 4.36.0 build, Axioms.lean standard-axiom check, and dual-kernel Lake Comparator replay with con-ron (--jobs=2 --verified, 99,044 declarations) and Lean default kernel; offline PalomarSubmission static contract and live ORCID checks passed."
+  },
+  "alignment": {
+    "targets": [
+      "BoseGas2D.Gas.unit_disk_gibbs",
+      "BoseGas2D.Gas.unit_disk_bkt",
+      "BoseGas2D.Gas.unit_disk_isotropy",
+      "BoseGas2D.Gas.unit_disk_diamagnetic",
+      "BoseGas2D.Gas.unit_disk_rigidity",
+      "BoseGas2D.Gas.unit_disk_winding_gaussian",
+      "BoseGas2D.Gas.unit_disk_winding_points",
+      "BoseGas2D.Gas.unit_disk_winding_window",
+      "BoseGas2D.Gas.unit_disk_boxes",
+      "BoseGas2D.Gas.unit_disk_winding_boost",
+      "BoseGas2D.Gas.unit_disk_short_winding",
+      "BoseGas2D.Gas.unit_disk_winding_cycles",
+      "BoseGas2D.Gas.unit_disk_power_law",
+      "BoseGas2D.Gas.unit_disk_constant_orbital",
+      "BoseGas2D.Gas.unit_disk_maximal",
+      "BoseGas2D.Gas.unit_disk_exponential_floor",
+      "BoseGas2D.Gas.unit_disk_winding_floor",
+      "BoseGas2D.Gas.unit_disk_cycle_exponential",
+      "BoseGas2D.Gas.unit_disk_heat_floor",
+      "BoseGas2D.Gas.unit_disk_normal_length",
+      "BoseGas2D.Gas.unit_disk_low_moments",
+      "BoseGas2D.Gas.unit_disk_normal_moments",
+      "BoseGas2D.Gas.unit_disk_all_temperatures",
+      "BoseGas2D.Gas.unit_disk_no_condensation",
+      "BoseGas2D.Gas.unit_disk_normal",
+      "BoseGas2D.Gas.unit_disk_log_normal",
+      "BoseGas2D.Gas.unit_disk_corrected_normal",
+      "BoseGas2D.Gas.unit_disk_normal_diagnostics",
+      "BoseGas2D.Gas.unit_disk_upper_scale",
+      "BoseGas2D.Gas.unit_disk_every_length",
+      "BoseGas2D.Gas.unit_disk_long_cycles",
+      "BoseGas2D.Gas.unit_disk_normal_cycles",
+      "Bulk.bulk_directional",
+      "Bulk.bulk_rigidity",
+      "Bulk.bulk_diagonal",
+      "Bulk.bulk_maximal",
+      "Bulk.bulk_simultaneous",
+      "Bulk.caps_nonradial",
+      "Bulk.caps_simultaneous",
+      "Bulk.bulk_short_range",
+      "Bulk.bulk_arbitrary",
+      "Bulk.bulk_winding_gaussian",
+      "Bulk.bulk_winding_cycles",
+      "Bulk.bulk_sector_events",
+      "Bulk.bulk_pinned_cycles",
+      "Bulk.bulk_partition_increment",
+      "Bulk.bulk_fixed_chemical",
+      "Bulk.bulk_fixed_cost",
+      "Bulk.bulk_fixed_energy",
+      "Bulk.bulk_fixed_order",
+      "Bulk.bulk_fixed_simultaneous",
+      "Bulk.bulk_fixed_exchange",
+      "Bulk.bulk_fixed_boxes",
+      "Bulk.bulk_fixed_uniform",
+      "Bulk.bulk_fixed_winding",
+      "Bulk.bulk_fixed_events",
+      "Bulk.bulk_fixed_pinned",
+      "Bulk.bulk_fixed_points",
+      "Bulk.bulk_fixed_log",
+      "Bulk.bulk_fixed_rare",
+      "Bulk.bulk_fixed_linear",
+      "Bulk.bulk_cycles_rare",
+      "Bulk.bulk_cycles_linear",
+      "Bulk.bulk_fixed_gaussian",
+      "Bulk.bulk_accessible_cycles",
+      "Bulk.bulk_winding_boost",
+      "Bulk.bulk_cycle_speed",
+      "Bulk.bulk_winding_mass",
+      "Bulk.bulk_boosted_cycles",
+      "Bulk.bulk_normal",
+      "Bulk.bulk_dilute",
+      "Bulk.bulk_uniform_normal",
+      "Bulk.bulk_two_phases",
+      "Bulk.bulk_pair_identity",
+      "Bulk.bulk_normal_cycles",
+      "Bulk.bulk_activity",
+      "Bulk.bulk_cycle_tail",
+      "Bulk.bulk_cycle_concentration",
+      "Bulk.bulk_pair_upper",
+      "Bulk.bulk_fixed_pair_upper",
+      "Bulk.bulk_cycle_convex",
+      "Bulk.bulk_cycle_moments",
+      "Bulk.bulk_cycle_excess",
+      "Bulk.bulk_uniform_pressure",
+      "Bulk.bulk_cycle_envelope",
+      "Bulk.bulk_moment_envelope",
+      "Bulk.bulk_excess_envelope",
+      "Bulk.bulk_pair_envelope",
+      "Bulk.bulk_fixed_pair_limit",
+      "Bulk.bulk_fixed_tag_limit",
+      "Bulk.bulk_fixed_ewens",
+      "Bulk.bulk_fixed_poisson_dirichlet",
+      "Bulk.bulk_fixed_joint_ranks",
+      "Bulk.bulk_fixed_response_cycles",
+      "Bulk.bulk_fixed_pinned_pair_limit",
+      "Bulk.bulk_fixed_pinned_ranks",
+      "Bulk.bulk_thermal_chemical",
+      "Bulk.bulk_local_short_cycles",
+      "Bulk.bulk_short_cycles",
+      "Bulk.bulk_occupation_source",
+      "Bulk.bulk_occupation_envelope",
+      "Bulk.bulk_chain_loss",
+      "Bulk.bulk_excess_chemical",
+      "Bulk.bulk_density_return",
+      "Bulk.bulk_uniform_chemical",
+      "Bulk.bulk_local_density",
+      "Bulk.bulk_local_lower",
+      "Bulk.bulk_local_packing",
+      "Bulk.bulk_local_long_packing",
+      "Bulk.bulk_local_segments",
+      "Bulk.bulk_confined_segments",
+      "Bulk.bulk_thermal_cycles",
+      "Bulk.bulk_uniform_thermal_cycles",
+      "Bulk.bulk_thermal_stiffness",
+      "Bulk.bulk_thermal_condensation",
+      "Bulk.bulk_uniform_thermal_stiffness",
+      "Bulk.bulk_critical_packing",
+      "Bulk.bulk_near_ideal_long_packing",
+      "Bulk.bulk_near_ideal_stiffness",
+      "Bulk.bulk_helicity_envelopes",
+      "Bulk.bulk_dilute_boundaries"
+    ]
+  }
+}

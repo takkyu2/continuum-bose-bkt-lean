@@ -1,0 +1,141 @@
+=== start.utc ===
+2026-12-29T06:08:08+00:00
+
+=== finish.utc ===
+2026-12-29T06:17:34+00:00
+
+=== command.txt ===
+cwd $PROJECT
+ulimit -c 0
+ulimit -Sv 29360128
+taskset -c 2 nice -n 12 env VERIFY_JOBS=4 scripts/verify.sh
+Lean Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+=== build.time ===
+Command being timed: "timeout 16500 lake build Challenge Solution"
+	User time (seconds): 6.32
+	System time (seconds): 2.55
+	Percent of CPU this job got: 87%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:10.10
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1004104
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 35853
+	Voluntary context switches: 97570
+	Involuntary context switches: 76172
+	Swaps: 0
+	File system inputs: 88
+	File system outputs: 1376
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+=== axioms.time ===
+Command being timed: "timeout 600 lake env lean -j1 Axioms.lean"
+	User time (seconds): 2.42
+	System time (seconds): 1.34
+	Percent of CPU this job got: 34%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:10.99
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3989272
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 51
+	Minor (reclaiming a frame) page faults: 136143
+	Voluntary context switches: 1111
+	Involuntary context switches: 2099
+	Swaps: 0
+	File system inputs: 8776
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+=== replay.time ===
+Command being timed: "timeout 3600 taskset -c 2 lake comparator --config $PROJECT/.lake/verify._43klpxf/tmpeq_t3_27/config.json"
+	User time (seconds): 50.66
+	System time (seconds): 3.27
+	Percent of CPU this job got: 9%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:15.45
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1998128
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 14371
+	Voluntary context switches: 344424
+	Involuntary context switches: 1356
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2776864
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+=== export-observation.txt ===
+2026-12-29T06:08:34+00:00
+.lake/verify._43klpxf/tmpeq_t3_27/tmp.XXdOSV5g bytes 34394112 inode 14745847 mtime_ns 1798524514760929220
+.lake/dev/private121/Challenge.ndjson bytes 34394112 inode 14745847 mtime_ns 1798524514760929220
+{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9","version":"4.36.0"}}}
+2026-12-29T06:08:56+00:00
+.lake/verify._43klpxf/tmpeq_t3_27/tmp.XXpzDieh bytes 1273856 inode 14745855 mtime_ns 1798524536805914717
+.lake/dev/private121/Solution.ndjson bytes 1273856 inode 14745855 mtime_ns 1798524536805914717
+{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9","version":"4.36.0"}}}
+2026-12-29T06:11:04+00:00 con-ron
+.lake/verify._43klpxf/tmpeq_t3_27/tmp.XXdOSV5g bytes 209316680 inode 14745847 mtime_ns 1798524524018923129
+.lake/dev/private121/Challenge.ndjson bytes 209316680 inode 14745847 mtime_ns 1798524524018923129
+.lake/verify._43klpxf/tmpeq_t3_27/tmp.XXpzDieh bytes 1212407417 inode 14745855 mtime_ns 1798524612620864838
+.lake/dev/private121/Solution.ndjson bytes 1212407417 inode 14745855 mtime_ns 1798524612620864838
+2026-12-29T06:12:31+00:00 leanchecker
+.lake/verify._43klpxf/tmpeq_t3_27/tmp.XXdOSV5g bytes 209316680 inode 14745847 mtime_ns 1798524524018923129
+.lake/dev/private121/Challenge.ndjson bytes 209316680 inode 14745847 mtime_ns 1798524524018923129
+.lake/verify._43klpxf/tmpeq_t3_27/tmp.XXpzDieh bytes 1212407417 inode 14745855 mtime_ns 1798524612620864838
+.lake/dev/private121/Solution.ndjson bytes 1212407417 inode 14745855 mtime_ns 1798524612620864838
+2026-12-29T06:17:34+00:00 closed .lake/dev/private121/Challenge.ndjson bytes 209316680 inode 14745847 mtime_ns 1798524524018923129
+2026-12-29T06:17:34+00:00 closed .lake/dev/private121/Solution.ndjson bytes 1212407417 inode 14745855 mtime_ns 1798524612620864838
+
+=== exports.sha256 ===
+7836c21265a174beb8df1e8e71a50a27a1e34eb7eb6ccf6e4b4a09cc9092fb97  Challenge.ndjson
+95241144f75a8a052d961566a6a2ca6eeba494ae066ecac943932aeb36aa0603  Solution.ndjson
+
+=== tool-source.sha256 ===
+55daf430e5adea38453b21798cbdf4cd099f66ec969494022a566a8ae098c00b  $HOME/.elan/toolchains/leanprover--lean4---v4.36.0/src/lean/lake/Lake/CLI/Check.lean
+ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de  /opt/palomar/bin/con-ron
+
+=== fixed.sha256 ===
+92d75e13ba558963cddcb451f93bd065db09affec7842ffa7b700237e62d7056  scripts/verify.sh
+22f913a6819182bcedfd95875de80ca0cdf8fe7fc5f64add4419849532ec4fee  scripts/verify.py
+08fb737098a7d75334e2f8edcacbbfa4f2951781872b5b230f159460ab0d6c89  scripts/reference/axioms.out
+30c8eacba4c4cd49d6d176dad0748f64c14f2bed3e6b3d01d3002371dcb4a988  scripts/reference/build.out
+b65e43f52be143112b956f128b59d34a81cbe441b0dc43d9bf83fd9fcd82f4c9  scripts/reference/metadata.out
+cadc45817dceeee8c84cd7beeb835481446d51b99e0ab5e1e3753dace8dc62d9  scripts/reference/replay.out
+d8cccedb6538288e5602c3faf6ade0fdc0478e9ef2c79b1722c97dfec0414bc7  scripts/reference/snapshot.out
+c27d959b8e8dc903d06d1224a8c6f4270d31d5d9658a7590798cfd0c17d8515c  Challenge.lean
+bc6dd61d59cb996bbc14ab26a48412934ad2159afcfddd3bdb7fd398bab3e666  Solution.lean
+16e30c97c4bcd9c5e60e8b60be746cd43071aa2e6b34c940fee323daf6bb83c9  Axioms.lean
+dcc2ab516b628181495866fb54edb26f1eb0ef84eb40b452145727566746c5c1  comparator.json
+10cfa4258819d7147286a6ab915c26697f0e1f367a968ca413179aca6c851773  formalization.yaml
+
+=== checks.sha256 ===
+b2621ed88d9e23cf131725262261a8d4b206a3c43a45625dd1f069ea686f868e  .lake/dev/final121/inputs.sha256
+59f03969f1ec2ed92604fa0f82cad3270794be15a7929c3fd89229d43245da45  .lake/dev/final121/config.json
+753e10273817664da377c25e67a1739a1b489996060932f6185798ca150c2d04  .lake/dev/final121/process-samples.txt
+f091e7f1156f4ebfa17940681a2e5bb3ec2b8f40afe3761aa1330238cc6adc63  .lake/dev/final121/export-observation.txt
+2272b844f9bf18c8fb18967839ed512dc3d5aae041a7fc56f62e48979b7f428a  .lake/dev/final121/verify.log
+30cb1a011e4ad324afffdd140a9484d9b84698fb441f7cbb49a21e29c4c84507  .lake/verify._43klpxf/replay.log
+19d7d53995626eaf8cc84bb8eed9ffefec8bbc51be23e082d9c0a31c95afce29  .lake/verify._43klpxf/replay.stats
+22bfc4185c13e7427cc9af5bc9a07c81af7063f5a15cdf7200d6a09f49865fa4  .lake/dev/final121/observer.py.txt

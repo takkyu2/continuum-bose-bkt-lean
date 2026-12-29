@@ -1,0 +1,7 @@
+Logs $PROJECT/.lake/verify._43klpxf
+PASS snapshot.out
+PASS metadata.out
+PASS build.out
+PASS axioms.out
+PASS replay.out
+Elapsed 565.6s

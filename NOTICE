@@ -1,0 +1,7 @@
+Copyright (C) Dave Goel 2026--now.
+
+Portions of the Lean source were adapted from the following Apache-2.0 projects by Dave Goel.
+https://github.com/david44hello/paper_2d-bose-gas-bkt-superfluid-transition/tree/91290af982541184d09be8e12230f3aeb1fb5b36/lean
+https://github.com/david44hello/paper_bose-gas-superfluid-transition-temperature/tree/b60c30fea75463ab0697bb4015136ac25c4b0455/lean
+
+Modifications include the Lean 4.36 port, the unit-disk model, general even interactions and the three-dimensional cubical construction.
